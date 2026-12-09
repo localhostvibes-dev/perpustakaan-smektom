@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equilibrion Fitness Card - Blue Theme</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #e8eff7;
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+    }
+
+    /* Container Utama Kartu dengan Latar Belakang Gradasi Biru */
+    .card {
+      position: relative;
+      width: 450px;
+      height: 636px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(15, 55, 115, 0.15);
+      background-color: #e6f2ff;
+      background-image: 
+        radial-gradient(at 10% 10%, rgba(160, 215, 255, 0.9) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(145, 185, 250, 0.85) 0px, transparent 55%),
+        radial-gradient(at 50% 45%, rgba(215, 240, 255, 0.95) 0px, transparent 60%),
+        radial-gradient(at 15% 80%, rgba(175, 225, 245, 0.85) 0px, transparent 55%),
+        radial-gradient(at 85% 85%, rgba(135, 195, 255, 0.9) 0px, transparent 55%);
+    }
+
+    /* Teks Vertikal Outline "EQUILIBRION" di Kanan */
+    .vertical-bg-text {
+      position: absolute;
+      top: 50%;
+      right: 22px;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: center;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 56px;
+      letter-spacing: 5px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(15, 45, 90, 0.45);
+      white-space: nowrap;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Kotak Berbingkai Biru */
+    .blue-frame {
+      position: absolute;
+      top: 52px;
+      left: 44px;
+      width: 268px;
+      height: 365px;
+      border: 3.5px solid #1d63dc; /* Warna bingkai diganti biru */
+      padding: 18px 0 0 0;
+      z-index: 2;
+    }
+
+    /* Sub-judul di dalam bingkai */
+    .brand-header {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      line-height: 1.55;
+      color: #0b1d3a;
+      margin-left: -2px;
+    }
+
+    /* Teks Utama Tebal + Efek Bayangan Outline */
+    .hero-headline {
+      margin-top: 22px;
+      margin-left: -2px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 46px;
+      line-height: 1.15;
+      color: #07152b;
+      text-transform: uppercase;
+    }
+
+    .hero-line {
+      position: relative;
+      display: block;
+      width: max-content;
+      transform: scaleX(1.18);
+      transform-origin: left;
+    }
+
+    .hero-line::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 7px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(15, 50, 105, 0.5);
+      z-index: -1;
+    }
+
+    /* Lingkaran Gradien Biru untuk Jam Buka */
+    .hours-circle {
+      position: absolute;
+      top: 375px;
+      right: 45px;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, #8ec5fc 0%, #b8deff 50%, #e0f2fe 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 3;
+      padding: 10px;
+    }
+
+    .hours-circle .status {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #07152b;
+      margin-bottom: 3px;
+    }
+
+    .hours-circle .time {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #07152b;
+      margin-bottom: 10px;
+    }
+
+    .hours-circle .days {
+      font-size: 12px;
+      font-weight: 400;
+      color: #0b1d3a;
+    }
+
+    /* Bagian Informasi Bawah Kiri */
+    .footer-info {
+      position: absolute;
+      bottom: 48px;
+      left: 44px;
+      width: 265px;
+      z-index: 2;
+      color: #0b1d3a;
+    }
+
+    .hygiene-note {
+      font-size: 10.5px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .website-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: #07152b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Teks Vertikal Outline di Sisi Kanan -->
+    <div class="vertical-bg-text">EQUILIBRION</div>
+
+    <!-- Kotak Bingkai Biru & Judul Utama -->
+    <div class="blue-frame">
+      <div class="brand-header">
+        EQUILIBRION<br>
+        FITNESS
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="hero-line" data-text="WE'RE">WE'RE</span>
+        <span class="hero-line" data-text="READY">READY</span>
+        <span class="hero-line" data-text="AND">AND</span>
+        <span class="hero-line" data-text="SET TO">SET TO</span>
+        <span class="hero-line" data-text="GO!">GO!</span>
+      </h1>
+    </div>
+
+    <!-- Lingkaran Informasi Jam Buka -->
+    <div class="hours-circle">
+      <div class="status">NOW OPEN</div>
+      <div class="time">10 AM - 7 PM</div>
+      <div class="days">Mondays - Fridays</div>
+    </div>
+
+    <!-- Teks Kebijakan & Website di Bawah -->
+    <div class="footer-info">
+      <p class="hygiene-note">
+        As the health and safety of our staff<br>
+        and members remains our top priority,<br>
+        we will be implementing strict hygiene<br>
+        policies in all our stores.
+      </p>
+      <p class="website-link">
+        For details, please visit reallygreatsite.com
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
