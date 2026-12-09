@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equilibrion Fitness - Blue Edition</title>
+    <title>Perpustakaan SMK Unitomo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -17,21 +17,30 @@
         body {
             background-color: #e2e8f0;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             min-height: 100vh;
             font-family: 'Montserrat', sans-serif;
-            padding: 20px;
+            padding: 30px 20px;
+            gap: 35px; /* Jarak antara banner atas dan card bawah */
         }
 
-        /* Kontainer Utama Poster (Rasio A4/Poster) */
-        .poster {
-            width: 550px;
-            height: 780px;
+        /* =========================================
+           1. BANNER ATAS (WELCOME TO PERPUSTAKAAN)
+           ========================================= */
+        .welcome-banner {
+            width: 100%;
+            max-width: 820px;
+            min-height: 360px;
+            border-radius: 24px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 30, 80, 0.2);
-            /* Latar Belakang Gradien Biru Holografik */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 30, 80, 0.18);
+            /* Latar Belakang Gradien Biru Holografik (Sama seperti Card) */
             background: 
                 radial-gradient(circle at 15% 15%, #b3e5fc 0%, transparent 45%),
                 radial-gradient(circle at 85% 25%, #82b1ff 0%, transparent 50%),
@@ -40,7 +49,126 @@
                 linear-gradient(135deg, #e1f5fe 0%, #bbdefb 50%, #90caf9 100%);
         }
 
-        /* Efek Tekstur Halus agar terlihat seperti poster cetak */
+        .welcome-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            z-index: 1;
+        }
+
+        /* Dekorasi Ilustrasi Modern (Pengganti Kartun) */
+        .deco-icon {
+            position: absolute;
+            z-index: 2;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* Ikon Buku Terbuka Kiri Atas */
+        .icon-book-top {
+            top: 22px;
+            left: 30px;
+            width: 85px;
+            transform: rotate(-12deg);
+        }
+
+        /* Ikon Toga / Edukasi Kanan Atas */
+        .icon-cap-top {
+            top: 20px;
+            right: 35px;
+            width: 80px;
+            transform: rotate(15deg);
+        }
+
+        /* Ikon Tumpukan Buku Kiri Bawah */
+        .icon-stack-left {
+            bottom: 18px;
+            left: 35px;
+            width: 80px;
+        }
+
+        /* Ikon Lampu Ide / Bola Dunia Kanan Bawah */
+        .icon-globe-right {
+            bottom: 20px;
+            right: 35px;
+            width: 75px;
+        }
+
+        /* Kotak Putih Tengah Organik seperti di referensi */
+        .banner-center-card {
+            position: relative;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 36px 55px;
+            border-radius: 45px 25px 45px 25px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(13, 71, 161, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            max-width: 620px;
+        }
+
+        .banner-welcome {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0d47a1;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        /* Judul Utama dengan Efek Bayangan Berlapis */
+        .banner-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 36px;
+            line-height: 1.15;
+            color: #061c3d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 3px 3px 0px #90caf9;
+            margin-bottom: 12px;
+        }
+
+        .banner-motto {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1565c0;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .banner-meta {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #082552;
+            border-top: 1.5px dashed #bbdefb;
+            padding-top: 12px;
+        }
+
+        /* =========================================
+           2. CARD / POSTER BAWAH (BIRU)
+           ========================================= */
+        .poster {
+            width: 550px;
+            max-width: 100%;
+            height: 780px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 30, 80, 0.2);
+            border-radius: 8px;
+            background: 
+                radial-gradient(circle at 15% 15%, #b3e5fc 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, #82b1ff 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, #80deea 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, #448aff 0%, transparent 45%),
+                linear-gradient(135deg, #e1f5fe 0%, #bbdefb 50%, #90caf9 100%);
+        }
+
         .poster::before {
             content: "";
             position: absolute;
@@ -50,19 +178,17 @@
             z-index: 1;
         }
 
-        /* Kotak Bingkai Biru Tua */
         .frame-box {
             position: absolute;
             top: 55px;
             left: 42px;
             width: 345px;
             height: 455px;
-            border: 3.5px solid #0d47a1; /* Bingkai biru menggantikan ungu */
+            border: 3.5px solid #0d47a1;
             z-index: 3;
             pointer-events: none;
         }
 
-        /* Teks Header di dalam kotak */
         .header-text {
             position: absolute;
             top: 65px;
@@ -76,7 +202,6 @@
             text-transform: uppercase;
         }
 
-        /* Tipografi Utama Berlapis (Solid + Outline) */
         .hero-text-container {
             position: absolute;
             top: 138px;
@@ -95,14 +220,12 @@
             white-space: nowrap;
         }
 
-        /* Lapisan Teks Solid */
         .word-solid {
             position: relative;
-            color: #061c3d; /* Biru dongker sangat gelap agar kontras */
+            color: #061c3d;
             z-index: 2;
         }
 
-        /* Lapisan Teks Garis Luar (Outline) di belakang */
         .word-outline {
             position: absolute;
             top: 5px;
@@ -112,7 +235,6 @@
             z-index: 1;
         }
 
-        /* Lingkaran "NOW OPEN" */
         .circle-badge {
             position: absolute;
             top: 450px;
@@ -122,7 +244,7 @@
             border-radius: 50%;
             background: linear-gradient(135deg, #2979ff 0%, #80d8ff 50%, #e1f5fe 100%);
             box-shadow: 0 10px 25px rgba(13, 71, 161, 0.15);
-            z-index: 2; /* Berada tepat di belakang garis bawah kotak */
+            z-index: 2;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -152,7 +274,6 @@
             color: #0d47a1;
         }
 
-        /* Teks Vertikal Besar di Sisi Kanan */
         .vertical-brand {
             position: absolute;
             right: -18px;
@@ -172,7 +293,6 @@
             user-select: none;
         }
 
-        /* Teks Informasi di Bagian Bawah */
         .footer-info {
             position: absolute;
             bottom: 50px;
@@ -195,21 +315,85 @@
             letter-spacing: 0.3px;
             color: #061c3d;
         }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 600px) {
+            .banner-center-card {
+                padding: 25px 20px;
+            }
+            .banner-title {
+                font-size: 26px;
+            }
+            .deco-icon {
+                width: 55px;
+                opacity: 0.45;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="poster">
-        <!-- Bingkai Kotak Biru -->
+    <!-- =====================================
+         BAGIAN ATAS: BANNER WELCOME TO PERPUSTAKAAN
+         ===================================== -->
+    <header class="welcome-banner">
+        <!-- Ilustrasi SVG Kiri Atas: Buku Terbuka Modern -->
+        <svg class="deco-icon icon-book-top" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 28C38 20 20 20 10 26V76C20 70 38 70 50 78C62 70 80 70 90 76V26C80 20 62 20 50 28Z" fill="#0D47A1" fill-opacity="0.25" stroke="#0D47A1" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M50 28V78" stroke="#0D47A1" stroke-width="3"/>
+            <path d="M20 38C28 35 36 36 42 40" stroke="#0D47A1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 50C28 47 36 48 42 52" stroke="#0D47A1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M80 38C72 35 64 36 58 40" stroke="#0D47A1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M80 50C72 47 64 48 58 52" stroke="#0D47A1" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Ilustrasi SVG Kanan Atas: Topi Wisuda / Akademik -->
+        <svg class="deco-icon icon-cap-top" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,20 92,40 50,60 8,40" fill="#1976D2" fill-opacity="0.3" stroke="#0D47A1" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M26 49V68C26 75 74 75 74 68V49" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 42V68" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="88" cy="70" r="4" fill="#0D47A1"/>
+        </svg>
+
+        <!-- Ilustrasi SVG Kiri Bawah: Tumpukan Buku Geometris -->
+        <svg class="deco-icon icon-stack-left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="64" width="64" height="14" rx="4" fill="#0D47A1" fill-opacity="0.25" stroke="#0D47A1" stroke-width="3"/>
+            <rect x="24" y="48" width="56" height="14" rx="4" fill="#2979FF" fill-opacity="0.3" stroke="#0D47A1" stroke-width="3"/>
+            <rect x="15" y="32" width="62" height="14" rx="4" fill="#80D8FF" fill-opacity="0.5" stroke="#0D47A1" stroke-width="3"/>
+        </svg>
+
+        <!-- Ilustrasi SVG Kanan Bawah: Globe Pengetahuan -->
+        <svg class="deco-icon icon-globe-right" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="46" r="28" fill="#2979FF" fill-opacity="0.25" stroke="#0D47A1" stroke-width="3"/>
+            <ellipse cx="50" cy="46" rx="13" ry="28" stroke="#0D47A1" stroke-width="2.5"/>
+            <line x1="22" y1="46" x2="78" y2="46" stroke="#0D47A1" stroke-width="2.5"/>
+            <path d="M32 82H68M50 74V82" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Konten Utama di Tengah Banner -->
+        <div class="banner-center-card">
+            <div class="banner-welcome">Welcome To</div>
+            <h1 class="banner-title">PERPUSTAKAAN<br>SMK UNITOMO</h1>
+            <div class="banner-motto">“Membaca, Belajar, dan Menginspirasi Masa Depan”</div>
+            <div class="banner-meta">
+                <span>📚 Koleksi Digital & Cetak</span>
+                <span>•</span>
+                <span>🌐 smkunitomo.sch.id</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================
+         BAGIAN BAWAH: POSTER / CARD BIRU
+         ===================================== -->
+    <main class="poster">
         <div class="frame-box"></div>
 
-        <!-- Teks Header -->
         <div class="header-text">
             EQUILIBRION<br>
             FITNESS
         </div>
 
-        <!-- Teks Utama Berlapis -->
         <div class="hero-text-container">
             <div class="word-line">
                 <span class="word-solid">WE'RE</span>
@@ -233,19 +417,16 @@
             </div>
         </div>
 
-        <!-- Lingkaran Jam Operasional -->
         <div class="circle-badge">
             <div class="status">NOW OPEN</div>
             <div class="hours">10 AM – 7 PM</div>
             <div class="days">Mondays – Fridays</div>
         </div>
 
-        <!-- Teks Vertikal Sisi Kanan -->
         <div class="vertical-brand">
             EQUILIBRION
         </div>
 
-        <!-- Informasi Bawah -->
         <div class="footer-info">
             <p>
                 As the health and safety of our staff<br>
@@ -257,7 +438,7 @@
                 For details, please visit reallygreatsite.com
             </div>
         </div>
-    </div>
+    </main>
 
 </body>
 </html>
