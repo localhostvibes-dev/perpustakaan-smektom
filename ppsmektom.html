@@ -26,22 +26,19 @@
         }
 
         /* =========================================
-           1. BANNER ATAS (MODERN & ESTETIK)
+           1. BANNER ATAS (DENGAN DUAL LOGO)
            ========================================= */
         .welcome-banner {
             width: 100%;
             max-width: 860px;
-            min-height: 340px;
             border-radius: 28px;
             position: relative;
             overflow: hidden;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 45px 55px;
+            flex-direction: column;
+            padding: 32px 50px 45px 50px;
             box-shadow: 0 25px 50px -12px rgba(13, 71, 161, 0.22);
             border: 1.5px solid rgba(255, 255, 255, 0.85);
-            /* Latar Belakang Gradien Biru Holografik (Sama seperti Card) */
             background: 
                 radial-gradient(circle at 10% 15%, #b3e5fc 0%, transparent 45%),
                 radial-gradient(circle at 90% 20%, #82b1ff 0%, transparent 50%),
@@ -50,7 +47,6 @@
                 linear-gradient(135deg, #e1f5fe 0%, #bbdefb 50%, #90caf9 100%);
         }
 
-        /* Efek Cahaya & Grid Halus di Background */
         .welcome-banner::before {
             content: "";
             position: absolute;
@@ -62,7 +58,6 @@
             pointer-events: none;
         }
 
-        /* Ornamen Lingkaran Bercahaya */
         .glow-orb {
             position: absolute;
             width: 260px;
@@ -75,10 +70,70 @@
             pointer-events: none;
         }
 
-        /* Kolom Kiri Banner (Teks) */
-        .banner-content {
+        /* Baris Header Logo SMK Unitomo & Logo Perpustakaan */
+        .banner-logos-bar {
             position: relative;
             z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            padding: 8px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 6px 16px rgba(13, 71, 161, 0.08);
+        }
+
+        .logo-box img,
+        .logo-box svg {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .logo-text .title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #061c3d;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .logo-text .subtitle {
+            font-size: 11px;
+            font-weight: 600;
+            color: #0d47a1;
+        }
+
+        /* Konten Utama Banner (Kiri Teks, Kanan Visual) */
+        .banner-main-row {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .banner-content {
             max-width: 500px;
         }
 
@@ -86,7 +141,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(10px);
             padding: 7px 16px;
             border-radius: 999px;
@@ -95,7 +150,7 @@
             color: #0d47a1;
             letter-spacing: 1px;
             text-transform: uppercase;
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
             margin-bottom: 16px;
         }
@@ -150,20 +205,19 @@
             font-weight: 700;
         }
 
-        /* Kolom Kanan Banner (Ilustrasi Buku 3D Modern & Mengambang) */
+        /* Kolom Kanan Banner */
         .banner-visual {
-            position: relative;
-            z-index: 3;
-            width: 240px;
-            height: 240px;
+            width: 230px;
+            height: 230px;
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .glass-card-visual {
-            width: 215px;
-            height: 215px;
+            width: 210px;
+            height: 210px;
             border-radius: 32px;
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.2));
             backdrop-filter: blur(16px);
@@ -350,10 +404,16 @@
         /* Responsif Mobile */
         @media (max-width: 768px) {
             .welcome-banner {
+                padding: 25px 22px 35px 22px;
+            }
+            .banner-logos-bar {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            .banner-main-row {
                 flex-direction: column;
                 text-align: center;
-                padding: 35px 25px;
-                gap: 25px;
             }
             .banner-tags {
                 justify-content: center;
@@ -376,75 +436,104 @@
     <header class="welcome-banner">
         <div class="glow-orb"></div>
 
-        <!-- Teks Kiri -->
-        <div class="banner-content">
-            <div class="badge-pill">
-                <span class="badge-dot"></span>
-                Welcome To
+        <!-- BARIS LOGO KIRI & KANAN -->
+        <div class="banner-logos-bar">
+            <!-- 1. LOGO SMK UNITOMO -->
+            <div class="logo-box">
+                <!-- CATATAN: Jika punya file gambar logo asli, hapus <svg> di bawah dan aktifkan tag <img> ini: -->
+                <!-- <img src="logo-smk-unitomo.png" alt="Logo SMK Unitomo"> -->
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Perisai Akademik SMK -->
+                    <path d="M32 4L56 14V31C56 46.5 45.8 56.8 32 61C18.2 56.8 8 46.5 8 31V14L32 4Z" fill="#0D47A1" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <path d="M32 10L50 17.5V30.5C50 42.5 42.2 50.5 32 54C21.8 50.5 14 42.5 14 30.5V17.5L32 10Z" fill="#1976D2"/>
+                    <!-- Obor / Bintang Pendidikan -->
+                    <path d="M32 16L34.8 22.5L42 23.2L36.5 27.8L38.2 34.8L32 31L25.8 34.8L27.5 27.8L22 23.2L29.2 22.5L32 16Z" fill="#FFD54F"/>
+                    <!-- Buku Terbuka di Bawah Bintang -->
+                    <path d="M20 39C24 37 29 37 32 39.5C35 37 40 37 44 39V46C40 44 35 44 32 46.5C29 44 24 44 20 46V39Z" fill="#FFFFFF"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="title">SMK UNITOMO</span>
+                    <span class="subtitle">Surabaya • Sekolah Vokasi Unggul</span>
+                </div>
             </div>
-            <h1 class="banner-title">
-                PERPUSTAKAAN
-                <span>SMK UNITOMO</span>
-            </h1>
-            <p class="banner-desc">
-                Pusat literasi modern, referensi digital, dan ruang belajar nyaman untuk mencetak generasi unggul dan berprestasi.
-            </p>
-            <div class="banner-tags">
-                <div class="tag-item">📖 E-Library</div>
-                <div class="tag-item">💡 Ruang Baca Nyaman</div>
-                <div class="tag-item">🎓 Literasi Digital</div>
+
+            <!-- 2. LOGO PERPUSTAKAAN -->
+            <div class="logo-box">
+                <!-- CATATAN: Jika punya file gambar logo perpustakaan asli, aktifkan tag <img> ini: -->
+                <!-- <img src="logo-perpustakaan.png" alt="Logo Perpustakaan"> -->
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="#0288D1"/>
+                    <!-- Buku Terbuka & Tunas Literasi -->
+                    <path d="M32 24C26 19 18 19 13 22V45C18 42 26 42 32 47C38 42 46 42 51 45V22C46 19 38 19 32 24Z" fill="#FFFFFF"/>
+                    <path d="M32 24V47" stroke="#0288D1" stroke-width="2.5"/>
+                    <circle cx="32" cy="14" r="4" fill="#80D8FF"/>
+                    <path d="M24 17C27 15 30 16 32 19C34 16 37 15 40 17" stroke="#E1F5FE" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="title">PERPUSTAKAAN</span>
+                    <span class="subtitle">Griya Literasi & E-Library</span>
+                </div>
             </div>
         </div>
 
-        <!-- Ilustrasi Kanan: Buku Isometrik / Modern Layered SVG -->
-        <div class="banner-visual">
-            <div class="glass-card-visual">
-                <svg width="145" height="145" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="bookGrad1" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#2979FF"/>
-                            <stop offset="100%" stop-color="#0D47A1"/>
-                        </linearGradient>
-                        <linearGradient id="bookGrad2" x1="30" y1="40" x2="130" y2="120" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#80D8FF"/>
-                            <stop offset="100%" stop-color="#00B0FF"/>
-                        </linearGradient>
-                        <linearGradient id="pageGrad" x1="80" y1="35" x2="80" y2="125" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="100%" stop-color="#E1F5FE"/>
-                        </linearGradient>
-                    </defs>
+        <!-- BARIS UTAMA: TEKS SELAMAT DATANG & ILUSTRASI -->
+        <div class="banner-main-row">
+            <div class="banner-content">
+                <div class="badge-pill">
+                    <span class="badge-dot"></span>
+                    Welcome To
+                </div>
+                <h1 class="banner-title">
+                    PERPUSTAKAAN
+                    <span>SMK UNITOMO</span>
+                </h1>
+                <p class="banner-desc">
+                    Pusat literasi modern, referensi digital, dan ruang belajar nyaman untuk mencetak generasi unggul dan berprestasi.
+                </p>
+                <div class="banner-tags">
+                    <div class="tag-item">📖 E-Library</div>
+                    <div class="tag-item">💡 Ruang Baca Nyaman</div>
+                    <div class="tag-item">🎓 Literasi Digital</div>
+                </div>
+            </div>
 
-                    <!-- Efek Cahaya di Belakang Buku -->
-                    <circle cx="80" cy="80" r="56" fill="url(#bookGrad2)" fill-opacity="0.22"/>
+            <div class="banner-visual">
+                <div class="glass-card-visual">
+                    <svg width="145" height="145" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bookGrad1" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2979FF"/>
+                                <stop offset="100%" stop-color="#0D47A1"/>
+                            </linearGradient>
+                            <linearGradient id="bookGrad2" x1="30" y1="40" x2="130" y2="120" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#80D8FF"/>
+                                <stop offset="100%" stop-color="#00B0FF"/>
+                            </linearGradient>
+                            <linearGradient id="pageGrad" x1="80" y1="35" x2="80" y2="125" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E1F5FE"/>
+                            </linearGradient>
+                        </defs>
 
-                    <!-- Sampul Belakang Buku -->
-                    <rect x="24" y="42" width="112" height="82" rx="12" fill="url(#bookGrad1)"/>
+                        <circle cx="80" cy="80" r="56" fill="url(#bookGrad2)" fill-opacity="0.22"/>
+                        <rect x="24" y="42" width="112" height="82" rx="12" fill="url(#bookGrad1)"/>
+                        <path d="M80 46C65 38 42 38 30 45V115C42 108 65 108 80 116V46Z" fill="url(#pageGrad)"/>
+                        <path d="M80 46C95 38 118 38 130 45V115C118 108 95 108 80 116V46Z" fill="#F8FBFF"/>
 
-                    <!-- Halaman Kiri -->
-                    <path d="M80 46C65 38 42 38 30 45V115C42 108 65 108 80 116V46Z" fill="url(#pageGrad)"/>
-                    
-                    <!-- Halaman Kanan -->
-                    <path d="M80 46C95 38 118 38 130 45V115C118 108 95 108 80 116V46Z" fill="#F8FBFF"/>
+                        <path d="M42 58C52 55 62 56 70 60" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M42 70C52 67 62 68 70 72" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M42 82C50 80 58 80 65 83" stroke="#BBDEFB" stroke-width="3.5" stroke-linecap="round"/>
 
-                    <!-- Garis Tulisan di Halaman Kiri -->
-                    <path d="M42 58C52 55 62 56 70 60" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M42 70C52 67 62 68 70 72" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M42 82C50 80 58 80 65 83" stroke="#BBDEFB" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M118 58C108 55 98 56 90 60" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M118 70C108 67 98 68 90 72" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M118 82C110 80 102 80 95 83" stroke="#BBDEFB" stroke-width="3.5" stroke-linecap="round"/>
 
-                    <!-- Garis Tulisan di Halaman Kanan -->
-                    <path d="M118 58C108 55 98 56 90 60" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M118 70C108 67 98 68 90 72" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M118 82C110 80 102 80 95 83" stroke="#BBDEFB" stroke-width="3.5" stroke-linecap="round"/>
-
-                    <!-- Pembatas Buku (Bookmark) Biru Terang -->
-                    <path d="M104 38V68L111 62L118 68V38H104Z" fill="#00E5FF"/>
-
-                    <!-- Bintang / Kilau Literasi di Atas -->
-                    <path d="M80 14L83 22L91 25L83 28L80 36L77 28L69 25L77 22L80 14Z" fill="#0D47A1"/>
-                    <circle cx="126" cy="26" r="3.5" fill="#2979FF"/>
-                    <circle cx="36" cy="28" r="2.5" fill="#00B0FF"/>
-                </svg>
+                        <path d="M104 38V68L111 62L118 68V38H104Z" fill="#00E5FF"/>
+                        <path d="M80 14L83 22L91 25L83 28L80 36L77 28L69 25L77 22L80 14Z" fill="#0D47A1"/>
+                        <circle cx="126" cy="26" r="3.5" fill="#2979FF"/>
+                        <circle cx="36" cy="28" r="2.5" fill="#00B0FF"/>
+                    </svg>
+                </div>
             </div>
         </div>
     </header>
